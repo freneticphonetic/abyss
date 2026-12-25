@@ -16,11 +16,15 @@ You probe it.
 
 And sometimes, it probes back.
 
+## Descent — persistent research workspaces
+
+The Explorer now supports named inquiries, research notes, form-based relationship entry, explicit browser-local saving and restoration, and portable versioned JSON workspace import/export. A clickable relationship map changes the starting entity for an inquiry. Purple edges have source annotations; amber edges lack them. This is not a source credibility assessment. Maps display up to 30 nodes; full structured results remain available. Browser storage holds one explicitly saved workspace; export files to retain multiple inquiries or backups. No account or server is needed.
+
 ## First Contact — expanded inquiry prototype
 
 Abyss begins with a narrow, reproducible task: traverse user-supplied relationship graphs, preserve source annotations, and expose missing evidence rather than inventing findings.
 
-- [Browser Explorer](https://freneticphonetic.github.io/abyss/) (requires successful Pages deployment).
+- [Browser Explorer](https://freneticphonetic.github.io/abyss/) (GitHub Pages).
 - Shared deterministic JavaScript engine in `docs/core.mjs`.
 - Local HTTP service in `server.mjs`.
 - No external inference, telemetry or retrieval in this prototype.
