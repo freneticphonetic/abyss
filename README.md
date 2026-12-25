@@ -1,5 +1,7 @@
 # ABYSS
 
+![Abyss — The unknown is an interface](docs/assets/abyss.svg)
+
 An infrastructure for interrogating the unknown.
 
 The void is now accepting requests.
@@ -209,6 +211,8 @@ Abyss should never manufacture closure merely because it has reached the end of 
 Abyss Explorer is a proposed graph-based research workspace. It will support inquiry input, operation selection (Probe, Trace and Echo), configurable exploration depth, and navigation of evidence-backed relationships. Conversations are one interface to the persistent graph, rather than the entirety of the product.
 
 ## 6. The technical architecture
+
+![Abyss technical architecture](docs/assets/architecture.svg)
 
 Proposed initial implementation stack:
 
