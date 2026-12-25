@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {trace} from '../docs/core.mjs';
+test('traverses both directions and respects depth',()=>{const edges=[{from:'A',to:'B',relation:'owns'},{from:'A',to:'C',relation:'funds',source:'sample'}];assert.deepEqual(trace({edges,start:'B',depth:1}).nodes,['B','A']);const r=trace({edges,start:'B',depth:2});assert.equal(r.nodes.length,3);assert.equal(r.unresolved.length,1);assert.equal(r.usage.external_calls,0)});
+test('rejects malformed inputs',()=>{assert.throws(()=>trace({start:'A',depth:11}));assert.throws(()=>trace({start:'A',edges:[null]}))});
