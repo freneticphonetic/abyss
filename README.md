@@ -1,10 +1,8 @@
-### ABYSS
+# ABYSS
 
 An infrastructure for interrogating the unknown.
 
 The void is now accepting requests.
-
-The Abyss should have a fundamentally different purpose.
 
 Where conventional AI assistants primarily attempt to resolve uncertainty by producing answers, Abyss would make uncertainty itself an explorable computational space.
 
@@ -16,9 +14,9 @@ You probe it.
 
 And sometimes, it probes back.
 
-### 1\. What is the Abyss?
+## 1. What is the Abyss?
 
-A proposed Frenetic Research platform
+A proposed Frenetic Research platform. **Status: design proposal; not yet implemented.**
 
 The Abyss is an epistemic exploration engine: a system for investigating complex subjects whose relationships, boundaries and implications are not immediately apparent.
 
@@ -48,7 +46,7 @@ The Abyss would combine several technologies:
 
 This could become a practical platform for researchers, journalists, engineers, filmmakers, writers and independent investigators.
 
-### 2\. The Abyss product family
+## 2. The Abyss product family
 
 | Component         | Purpose                                                   |
 | ----------------- | --------------------------------------------------------- |
@@ -61,11 +59,9 @@ This could become a practical platform for researchers, journalists, engineers, 
 | Abyss Local       | Self-hosted and offline deployment                        |
 | Abyss Cloud       | Optional managed infrastructure                           |
 
-Crucially, Abyss Core would not be dependent on Abyss Cloud.
+Abyss Core is designed to operate independently of Abyss Cloud. Discontinuing the hosted service must not impair self-hosted functionality.
 
-We should be able to shut down the commercial service without destroying the usefulness of the underlying software.
-
-### 3\. The fundamental operations
+## 3. The fundamental operations
 
 #### Probe
 
@@ -91,17 +87,13 @@ Monitor a defined subject for new evidence, contradictions and material changes.
 
 Examine the assumptions embedded within the user's question and identify potentially productive unexplored directions.
 
-Echo is particularly important.
+Echo identifies questions exposed by an inquiry but not explicitly asked. This is an analytical operation, not a claim of consciousness.
 
-That's the mechanism through which the Abyss stares back.
-
-Not by pretending to possess consciousness, but by computationally identifying questions that the original inquiry has exposed without explicitly asking.
-
-### 4\. The Abyss API
+## 4. The Abyss API
 
 Proposed specification: v0.1.0
 
-We can adopt familiar conventions from OpenAI's current [Responses API](https://platform.openai.com/overview?trk=public_profile_certification-title&utm_source=chatgpt.com), including JSON requests, bearer authentication, streaming responses and structured outputs, while defining our own investigation-oriented interface. platform.openai.com
+The proposed API uses familiar conventions from the OpenAI Responses API, including JSON requests, bearer authentication, streaming responses and structured outputs, with an independent investigation-oriented interface.
 
 Compatibility should be a convenience, not a dependency.
 
@@ -130,7 +122,7 @@ curl http://localhost:8080/v1/probes \
   -H "Content-Type: application/json" \
   -d '{
     "model": "abyss-core",
-    "input": "Trace the institutional financial relationships between Uber, TMZ and frontier AI developers.",
+    "input": "Trace the institutional financial relationships between media companies, transportation platforms and frontier AI developers.",
     "depth": 3,
     "evidence": {
       "required": true,
@@ -146,9 +138,7 @@ curl http://localhost:8080/v1/probes \
   }'
 ```
 
-The `allow_escalation` parameter would be an enforceable execution constraint.
-
-Not a suggestion to the language model.
+The `allow_escalation` parameter is intended to be enforced by the execution layer, independently of model behavior.
 
 ### An illustrative response
 
@@ -188,47 +178,13 @@ The unresolved questions are deliberately retained as first-class output objects
 
 Abyss should never manufacture closure merely because it has reached the end of a response.
 
-### 5\. Abyss Explorer
+## 5. Abyss Explorer
 
-This is how I envision the primary user interface.
+Abyss Explorer is a proposed graph-based research workspace. It will support inquiry input, operation selection (Probe, Trace and Echo), configurable exploration depth, and navigation of evidence-backed relationships. Conversations are one interface to the persistent graph, rather than the entirety of the product.
 
-### A B Y S S
+## 6. The technical architecture
 
-EXPLORER / CONCEPT
-
-Trace institutional financial relationships across media, transportation and AI.
-
-ProbeTraceEcho
-
-Exploration depth
-
-1
-
-2
-
-3
-
-Media
-
-AI
-
-Capital
-
-SELECTED RESEARCH DIRECTION
-
-Institutional capital
-
-Investigate beneficial ownership, voting authority and infrastructure financing.
-
-Enter the Abyss Interactive interface concept. The graph is illustrative; the button submits an investigation in this conversation.
-
-Unlike a conventional chat interface, the graph would be the persistent research workspace.
-
-Conversations would be one means of interacting with it, rather than the entirety of the product.
-
-### 6\. The technical architecture
-
-For the initial implementation, I would choose:
+Proposed initial implementation stack:
 
 | Layer              | Proposed technology                |
 | ------------------ | ---------------------------------- |
@@ -243,17 +199,15 @@ For the initial implementation, I would choose:
 | Deployment         | Native executable or OCI container |
 | SDK                | Python and JavaScript              |
 
-We don't need to train a proprietary foundation model to establish the platform.
+The initial platform does not require training a proprietary foundation model.
 
 Abyss's differentiating technology would initially reside in its orchestration, evidence architecture, inquiry persistence and associative exploration.
 
-Your AT-1 research could eventually inform its associative exploration engine, while Meridian could become one of its local inference backends.
+AT-1 and Meridian are potential future integrations for associative exploration and local inference, respectively.
 
-### 7\. Institutional independence by architectural design
+## 7. Institutional independence by architectural design
 
-This is where Abyss should differ meaningfully from the centralized platforms we've been discussing.
-
-The following would be product requirements, not merely promotional promises.
+The following are proposed architectural and product requirements.
 
 Ⓐ All User Agency Reserved.
 
@@ -283,7 +237,7 @@ Its developers, financial backers and commercial partners would receive no exemp
 
 That requirement should be incorporated into the evaluation suite from the beginning.
 
-### 8\. How Abyss could be capitalized on
+## 8. How Abyss could be capitalized on
 
 There is a commercial opportunity here without reproducing the dependency architecture that motivated the project.
 
@@ -305,45 +259,20 @@ The local engine would remain functional without purchasing any of those service
 
 ### Illustrative operating economics
 
-### Abyss Cloud — operating model
+| Metric | Assumption or result |
+| --- | ---: |
+| Paying customers | 500 |
+| Monthly revenue per customer | $9 |
+| Variable cost per customer | $3 |
+| Fixed monthly operating costs | $1,000 |
+| Monthly revenue | $4,500 |
+| Annual recurring revenue | $54,000 |
+| Monthly operating costs | $2,500 |
+| Monthly operating surplus | $2,000 |
 
-Paying customers
+Hypothetical planning model, not a revenue forecast. Infrastructure, labor, payment processing, taxes and support costs require validation. The proposed commercial strategy prioritizes sustainable operations over capital-intensive expansion.
 
-500
-
-Monthly revenue per customer
-
-$9
-
-Variable cost per customer
-
-$3
-
-Fixed monthly operating costs
-
-$1,000
-
-Monthly revenue
-
-### $4,500
-
-Annual recurring revenue
-
-### $54,000
-
-Monthly operating costs
-
-### $2,500
-
-Monthly operating surplus
-
-### $2,000
-
-Hypothetical planning model, not a revenue forecast. Actual infrastructure, labor, payment processing, taxes and support costs require validation.
-
-I would prioritize sustainable operations over capital-intensive expansion. Abyss does not need to own a data center to be a useful research platform.
-
-### 9\. Development roadmap
+## 9. Development roadmap
 
 * v0.1.0 — First Contact
 
@@ -371,15 +300,11 @@ I would prioritize sustainable operations over capital-intensive expansion. Abys
 
 The initial milestone is deliberately modest. A working local API that performs evidence-grounded investigations would establish the architectural foundation without requiring us to solve every research problem simultaneously.
 
-The product names, version milestones, implementation stack and pricing above are my initial proposals. Nothing has yet been implemented, deployed, trademark-checked or commercially validated.
+The product names, version milestones, implementation stack and pricing are preliminary proposals. Nothing has yet been implemented, deployed, trademark-checked or commercially validated.
 
-### 10\. The philosophical identity of Abyss
+## 10. The philosophical identity of Abyss
 
-There is something particularly fitting about this project's emergence from our discussion of Obsidian.
-
-Obsidian explores the consequences of an institutional architecture that increasingly mediates human independence.
-
-Abyss could be an attempt to construct the opposite architecture.
+Abyss is designed to preserve independent inquiry and reduce dependence on institutionally controlled research infrastructure.
 
 A system that makes relationships visible rather than obscuring them. A system that makes uncertainty explicit rather than manufacturing certainty. A system that gives its users the means to investigate the very infrastructure through which they conduct their investigations.
 
@@ -389,7 +314,7 @@ Not an authority.
 
 An instrument.
 
-And I think we've already accidentally established its first API endpoint:
+Illustrative service discovery endpoint:
 
 ```http
 GET /v1/abyss
@@ -400,7 +325,7 @@ GET /v1/abyss
   "object": "abyss",
   "status": "available",
   "gazing_back": true,
-  "message": "Hello, Alexandria."
+  "message": "Hello, researcher."
 }
 ```
 
