@@ -16,7 +16,7 @@ You probe it.
 
 And sometimes, it probes back.
 
-## First Contact — working prototype
+## First Contact — expanded inquiry prototype
 
 Abyss begins with a narrow, reproducible task: traverse user-supplied relationship graphs, preserve source annotations, and expose missing evidence rather than inventing findings.
 
@@ -38,7 +38,7 @@ curl http://127.0.0.1:8080/v1/traces \
   -d '{"start":"Example Media","depth":2,"edges":[{"from":"Example Fund","to":"Example Media","relation":"shareholding"}]}'
 ```
 
-The engine traverses relationships in either direction, retains their original direction and flags edges without source annotations. A supplied source is not independently verified. The API currently implements only GET /v1/abyss and POST /v1/traces. Set ABYSS_API_KEY to require bearer authentication. The server binds to loopback by default; public deployment requires separate hosting, TLS, authentication and rate limiting.
+The engine traverses relationships in either direction, retains their original direction and flags edges without source annotations. A supplied source is not independently verified. The API currently implements GET /v1/abyss and POST /v1/traces, /v1/echoes and /v1/perturbations. All three POST endpoints accept the same graph input. Echo generates research questions from missing source annotations and distinct relationship types; Perturb compares the original graph with a scenario excluding edges without textual source annotations. Neither operation verifies sources or establishes contradictions. The browser Explorer supports all three operations and JSON export. Set ABYSS_API_KEY to require bearer authentication. The server binds to loopback by default; public deployment requires separate hosting, TLS, authentication and rate limiting.
 
 GitHub Actions runs the tests and deploys the static Explorer. Select GitHub Actions under repository Settings → Pages if deployment is not already configured. Pages does not host the HTTP server.
 
@@ -214,7 +214,7 @@ Abyss Explorer is a proposed graph-based research workspace. It will support inq
 
 ![Abyss technical architecture](docs/assets/architecture.svg)
 
-Proposed initial implementation stack:
+Current prototype: dependency-free JavaScript, Node.js HTTP server and static browser interface. Proposed future implementation stack:
 
 | Layer              | Proposed technology                |
 | ------------------ | ---------------------------------- |
