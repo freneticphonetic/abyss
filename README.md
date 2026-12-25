@@ -14,9 +14,35 @@ You probe it.
 
 And sometimes, it probes back.
 
+## First Contact — working prototype
+
+Abyss begins with a narrow, reproducible task: traverse user-supplied relationship graphs, preserve source annotations, and expose missing evidence rather than inventing findings.
+
+- [Browser Explorer](https://freneticphonetic.github.io/abyss/) (requires successful Pages deployment).
+- Shared deterministic JavaScript engine in `docs/core.mjs`.
+- Local HTTP service in `server.mjs`.
+- No external inference, telemetry or retrieval in this prototype.
+
+Run locally with Node.js 22:
+
+```sh
+node --test
+node server.mjs
+```
+
+```sh
+curl http://127.0.0.1:8080/v1/traces \
+  -H 'Content-Type: application/json' \
+  -d '{"start":"Example Media","depth":2,"edges":[{"from":"Example Fund","to":"Example Media","relation":"shareholding"}]}'
+```
+
+The engine traverses relationships in either direction, retains their original direction and flags edges without source annotations. A supplied source is not independently verified. The API currently implements only GET /v1/abyss and POST /v1/traces. Set ABYSS_API_KEY to require bearer authentication. The server binds to loopback by default; public deployment requires separate hosting, TLS, authentication and rate limiting.
+
+GitHub Actions runs the tests and deploys the static Explorer. Select GitHub Actions under repository Settings → Pages if deployment is not already configured. Pages does not host the HTTP server.
+
 ## 1. What is the Abyss?
 
-A proposed Frenetic Research platform. **Status: design proposal; not yet implemented.**
+A proposed Frenetic Research platform. **Status: initial evidence-graph prototype; broader platform remains proposed.**
 
 The Abyss is an epistemic exploration engine: a system for investigating complex subjects whose relationships, boundaries and implications are not immediately apparent.
 
@@ -300,7 +326,7 @@ Hypothetical planning model, not a revenue forecast. Infrastructure, labor, paym
 
 The initial milestone is deliberately modest. A working local API that performs evidence-grounded investigations would establish the architectural foundation without requiring us to solve every research problem simultaneously.
 
-The product names, version milestones, implementation stack and pricing are preliminary proposals. Nothing has yet been implemented, deployed, trademark-checked or commercially validated.
+The product names, version milestones, implementation stack and pricing are preliminary proposals. The initial graph prototype is implemented in source; deployment, broader capabilities, trademark clearance and commercial validation remain separate milestones.
 
 ## 10. The philosophical identity of Abyss
 
